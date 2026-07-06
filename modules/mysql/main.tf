@@ -1,3 +1,11 @@
+terraform {
+  required_providers {
+    docker = {
+      source = "kreuzwerker/docker"
+    }
+  }
+}
+
 //docker volume
 resource "docker_volume" "mysql_data"{
   name = "mysql_database_data"
