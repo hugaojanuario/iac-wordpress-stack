@@ -11,9 +11,9 @@ module "mysql" {
   source = "./modules/mysql"
 
   mysql_container_name = var.mysql_container_name
-  mysql_container_port = var.mysql_container_port
   mysql_root_password = var.mysql_root_password
   mysql_database = var.mysql_database
+  network_name = docker_network.private_network.name
 
   providers = {
   docker = docker

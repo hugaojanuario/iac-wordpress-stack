@@ -4,12 +4,6 @@ variable mysql_container_name {
   description = "name this container"
 }
 
-variable mysql_container_port {
-  type = number
-  default = 3306
-  description = "container external port"
-}
-
 variable mysql_root_password{
   type = string
   default = "123456"

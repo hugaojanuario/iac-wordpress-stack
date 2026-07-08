@@ -31,9 +31,8 @@ resource "docker_container" "mysql" {
     type   = "volume"
   }
 
-  ports {
-    internal = 3306
-    external = var.mysql_container_port
+  networks_advanced {                                                                                                                                                               
+    name = var.network_name
   }
 
 }
