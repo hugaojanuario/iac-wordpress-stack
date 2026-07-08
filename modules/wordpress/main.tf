@@ -23,7 +23,7 @@ resource "docker_container" "wordpress" {
     "WORDPRESS_DB_HOST=${var.db_host}:3306",
     "WORDPRESS_DB_PASSWORD=${var.db_password}",
     "WORDPRESS_DB_NAME=${var.db_name}",
-    "WORDPRESS_DB_USER=${var.db_host}"
+    "WORDPRESS_DB_USER=${var.db_user}",
   ]
 
 

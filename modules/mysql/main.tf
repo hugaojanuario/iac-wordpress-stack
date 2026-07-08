@@ -35,4 +35,5 @@ resource "docker_container" "mysql" {
     name = var.network_name
   }
 
+
 }
