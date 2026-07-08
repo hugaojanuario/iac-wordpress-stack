@@ -17,8 +17,23 @@ module "mysql" {
 
   providers = {
   docker = docker
+  }
 }
 
+module "wordpress" {
+  source = "./modules/wordpress"
+
+  wordpress_container_name = var.wordpress_container_name
+  wordpress_port = var.wordpress_port
+  network_name = docker_network.private_network.name
+  db_host = module.mysql.db_host
+  db_name = module.mysql.db_name
+  db_user = module.mysql.db_user
+  db_password = module.mysql.db_password
+
+  providers = {
+    docker = docker
+  }
 }
 
 provider "docker" {
